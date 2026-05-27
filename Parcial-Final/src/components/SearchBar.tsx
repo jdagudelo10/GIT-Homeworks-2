@@ -1,17 +1,22 @@
-import React, {useMemo, useState} from "react";
-import {Trie} from "../classes/Trie";
+import React, { useMemo, useState } from "react";
+import { Trie } from "../classes/Trie";
 import { SearchTop } from "../classes/SearchTop";
-import type { Product } from "../classes/Product";
-import '../styles/searchBar.css'
+import { Song } from "../classes/Song";
+import '../styles/SearchBar.scss'
 
-export const SearchBar = ({data} : {data:Product[]}) => {
-    const [results, setResults] = useState<Product[]>([]);
+type SearchBarProps = {
+    data: Song[];
+    onSelectSong: (song: Song) => void;
+}
+
+export const SearchBar = ({ data, onSelectSong }: SearchBarProps) => {
+    const [results, setResults] = useState<Song[]>([]);
     const [query, setQuery] = useState('');
 
-    const productTrie = useMemo(() => {
+    const songTrie = useMemo(() => {
         const trie = new Trie();
 
-        data.forEach(product => trie.insert(product));
+        data.forEach(song => trie.insert(song));
         return trie;
     }, [data]);
 
@@ -20,7 +25,7 @@ export const SearchBar = ({data} : {data:Product[]}) => {
         setQuery(valor);
 
         if(valor.length > 0){
-            const topK = SearchTop(productTrie, valor, 4)
+            const topK = SearchTop(songTrie, valor, 4)
             setResults(topK);
         }else{
             setResults([]);
@@ -30,7 +35,7 @@ export const SearchBar = ({data} : {data:Product[]}) => {
         <section className="search-bar">
             <form className="search-bar__form" role="search" onSubmit={(e) => e.preventDefault()}>
                 <label className="search-bar__label" htmlFor="product-search">
-                    Buscar producto
+                    Buscar canción
                 </label>
                 <div className="search-bar__field">
                     <input
@@ -39,7 +44,7 @@ export const SearchBar = ({data} : {data:Product[]}) => {
                         type="text"
                         value={query}
                         onChange={handleSearch}
-                        placeholder="Escribe el nombre de un producto"
+                        placeholder="Escribe el nombre de una canción"
                         autoComplete="off"
                     />
                 </div>
@@ -49,10 +54,15 @@ export const SearchBar = ({data} : {data:Product[]}) => {
                 <h2 className="search-bar__title">Resultados</h2>
                 {results.length > 0 ? (
                     <ul className="search-bar__list">
-                        {results.map((product, index) => (
-                            <li className="search-bar__item" key={`${product.name}-${product.popularity}-${index}`}>
-                                <span className="search-bar__name">{product.name}</span>
-                                <span className="search-bar__popularity">Popularidad: {product.popularity}</span>
+                        {results.map((song, index) => (
+                            <li
+                                className="search-bar__item"
+                                key={`${song.title}-${song.rate}-${index}`}
+                                onClick={() => onSelectSong(song)}
+                            >
+                                <span className="search-bar__name">{song.title}</span>
+                                <span className="search-bar__artist">{song.artist}</span>
+                                <span className="search-bar__popularity">Popularidad: {song.rate}</span>
                             </li>
                         ))}
                     </ul>

@@ -1,4 +1,4 @@
-import type { Product } from "./Product";
+import type { Song } from "./Song";
 import  { TrieNode } from "./TrieNode";
 
 export class Trie {
@@ -8,19 +8,19 @@ export class Trie {
         this.root = new TrieNode();
     }
 
-    insert(product: Product) {
+    insert(song: Song) {
         let currentNode = this.root;
-        for (const char of product.name.toLowerCase()) {
+        for (const char of song.title.toLowerCase()) {
             if (!currentNode.children.has(char)) {
                 currentNode.children.set(char, new TrieNode());
             }
             currentNode = currentNode.children.get(char)!;
         }
         currentNode.endWord = true;
-        currentNode.products.push(product);
+        currentNode.products.push(song);
     }
 
-    findSuggestions(prefix: string): Product[] {
+    findSuggestions(prefix: string): Song[] {
         let currentNode = this.root;
         for (const char of prefix.toLowerCase()) {
             if (!currentNode.children.has(char)) {
@@ -28,12 +28,12 @@ export class Trie {
             }
             currentNode = currentNode.children.get(char)!;
         }
-        const results: Product[] = [];
+        const results: Song[] = [];
         this.collectAll(currentNode, results);
         return results
     }
 
-    collectAll(node: TrieNode, results: Product[]) {
+    collectAll(node: TrieNode, results: Song[]) {
         // Add any products stored at this node
         if (node.products && node.products.length > 0) {
             for (const p of node.products) {

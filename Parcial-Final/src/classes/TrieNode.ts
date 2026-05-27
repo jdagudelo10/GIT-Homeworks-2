@@ -1,8 +1,8 @@
-import type { Product } from "./Product";
+import type {Song } from "./Song";
 
 export class TrieNode {
     children: Map<string, TrieNode>;
-    products: Product[];
+    products: Song[];
     endWord: boolean;
 
     constructor() {

@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
+
+:root {
+  --green: #008000;
+  --dark: #081c15;
+  --cream: #fffcf2;
+  --ink: #fffcf2;
+  --ink-muted: rgba(255, 252, 242, 0.7);
+  --surface: rgba(255, 252, 242, 0.08);
+  --surface-strong: rgba(255, 252, 242, 0.14);
+  --border: rgba(255, 252, 242, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top, rgba(0, 128, 0, 0.15), transparent 55%),
+    linear-gradient(135deg, rgba(8, 28, 21, 0.98), rgba(8, 28, 21, 0.94));
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.panel {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.panel-heading {
+  margin-bottom: 16px;
+}
+
+.panel-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin: 0 0 6px;
+}
+
+.panel h2,
+.panel h3,
+.panel h4 {
+  margin: 0 0 8px;
+  color: var(--cream);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.field span {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.field input,
+.field select {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  background: rgba(255, 252, 242, 0.08);
+  color: var(--cream);
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(0, 128, 0, 0.2);
+}
+
+.primary-button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, var(--green), #00a000);
+  color: var(--cream);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+}
+
+.secondary-button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: rgba(255, 252, 242, 0.08);
+  color: var(--cream);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.secondary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.25);
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.feedback {
+  margin-top: 12px;
+  color: var(--cream);
+  font-weight: 600;
+}
